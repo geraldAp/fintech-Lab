@@ -2,7 +2,7 @@
 id: "classes-and-objects"
 moduleId: "oop"
 title: "Classes and Objects"
-description: "Represent backend domain concepts such as accounts and customers as reusable objects."
+description: "Represent backend domain concepts such as payouts, merchants, and customers as reusable objects."
 order: 1
 referenceUrl: "https://www.typescriptlang.org/docs/handbook/2/classes.html"
 referenceLabel: "TypeScript docs: Classes"
@@ -10,21 +10,44 @@ referenceLabel: "TypeScript docs: Classes"
 
 ## Banking Scenario
 
-Your backend needs a reusable way to represent a bank account. Every account should carry its own number, holder name, and current balance.
+Your backend needs a reusable way to represent a payout request. Every payout should carry its own reference, merchant name, and amount.
 
 ## Content
 
 Classes let you define a blueprint for objects. Objects are the concrete instances created from that blueprint. In backend code, classes can model domain concepts or provide behavior-rich services.
 
 ```ts
-class BankAccount {
-  constructor(
-    public id: string,
-    public holder: string,
-    public balance: number,
-  ) {}
+class PayoutRequest {
+  reference: string
+  merchant: string
+  amountMinor: number
+
+  constructor(reference: string, merchant: string, amountMinor: number) {
+    this.reference = reference
+    this.merchant = merchant
+    this.amountMinor = amountMinor
+  }
 }
 ```
+
+This version is longer than the TypeScript shorthand, but it shows the mechanics clearly:
+
+1. the class declares its fields
+2. the constructor receives values
+3. the constructor assigns those values to `this`
+
+Then the instance can be created once and passed around as one object:
+
+```ts
+const payout = new PayoutRequest("PO-1", "Acme Store", 125000)
+
+console.log(payout.reference)
+console.log(payout.amountMinor)
+```
+
+That pattern is useful when you want one object to carry related data together and make that data available through normal property access.
+
+The value of classes here is not ceremony. It is grouping related data and behavior in a way that reflects the domain. When a payout carries its own reference, merchant, amount, and operations, the code reads more like the system it represents.
 
 ## Why It Matters
 
@@ -41,41 +64,59 @@ Correct: A
 
 ## Challenge
 
-Create one account object and print its holder.
+Create a payout object and print a summary line for it.
 
 ## Starter Code
 ```ts
-class BankAccount {
-  constructor(
-    public id: string,
-    public holder: string,
-  ) {}
+class PayoutRequest {
+  reference: string
+  merchant: string
+  amountMinor: number
+
+  constructor(reference: string, merchant: string, amountMinor: number) {
+    this.reference = reference
+    this.merchant = merchant
+    this.amountMinor = amountMinor
+  }
+
+  summary() {
+    return `${this.reference} | ${this.merchant} | ${(this.amountMinor / 100).toFixed(2)}`
+  }
 }
 
-const account = new BankAccount("A-1", "Naa")
+const payout = new PayoutRequest("PO-1", "Acme Store", 125000)
 
-// TODO: print the holder
+// TODO: print the summary
 ```
 
 ## Expected Output
 ```text
-Naa
+PO-1 | Acme Store | 1250.00
 ```
 
 ## Hint
 
-Read `account.holder`.
+Call the instance method you already have.
 
 ## Solution
 ```ts
-class BankAccount {
-  constructor(
-    public id: string,
-    public holder: string,
-  ) {}
+class PayoutRequest {
+  reference: string
+  merchant: string
+  amountMinor: number
+
+  constructor(reference: string, merchant: string, amountMinor: number) {
+    this.reference = reference
+    this.merchant = merchant
+    this.amountMinor = amountMinor
+  }
+
+  summary() {
+    return `${this.reference} | ${this.merchant} | ${(this.amountMinor / 100).toFixed(2)}`
+  }
 }
 
-const account = new BankAccount("A-1", "Naa")
+const payout = new PayoutRequest("PO-1", "Acme Store", 125000)
 
-console.log(account.holder)
+console.log(payout.summary())
 ```

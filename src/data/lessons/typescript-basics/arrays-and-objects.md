@@ -10,24 +10,26 @@ referenceLabel: "TypeScript docs: Object types"
 
 ## Banking Scenario
 
-An endpoint returns a list of accounts, and each account has a holder, balance, and status. Arrays and objects are how that data is usually expressed before it becomes JSON over the wire.
+An endpoint returns a list of payment attempts, and each payment has a reference, amount, and status. Arrays and objects are how that data is usually expressed before it becomes JSON over the wire.
 
 ## Content
 
 Objects group related fields. Arrays group multiple values of the same kind. Together, they form the backbone of almost every backend response.
 
 ```ts
-const account = { holder: "Esi", balance: 3400 }
-const accounts = [account]
+const payment = { reference: "PAY-1", amountMinor: 3400, status: "settled" }
+const payments = [payment]
 ```
+
+If you work on APIs long enough, you spend most of your time reading and reshaping arrays of objects. Requests arrive as structured payloads, services return structured results, and responses leave as structured JSON.
 
 ## Why It Matters
 
-Most backend APIs are just well-structured arrays and objects with good names and safe types.
+Most backend APIs are arrays and objects with names, fields, and shapes that need to stay consistent.
 
 ## Questions
 
-Q: What is the best structure for a list of account records?
+Q: What is the best structure for a list of payment records?
 A) boolean
 B) array
 C) bigint only
@@ -36,36 +38,40 @@ Correct: B
 
 ## Challenge
 
-Print the holder names from two account objects.
+Print the references of successful payments from a list of payment objects.
 
 ## Starter Code
 ```ts
-const accounts = [
-  { holder: "Abena", balance: 500 },
-  { holder: "Yaw", balance: 900 },
+const payments = [
+  { reference: "PAY-100", amountMinor: 5000, status: "settled" },
+  { reference: "PAY-101", amountMinor: 9000, status: "failed" },
+  { reference: "PAY-102", amountMinor: 1200, status: "settled" },
 ]
 
-// TODO: print each holder
+// TODO: print only the references of settled payments
 ```
 
 ## Expected Output
 ```text
-Abena
-Yaw
+PAY-100
+PAY-102
 ```
 
 ## Hint
 
-Loop through the array and read `holder`.
+Loop through the array and check the `status` field before printing.
 
 ## Solution
 ```ts
-const accounts = [
-  { holder: "Abena", balance: 500 },
-  { holder: "Yaw", balance: 900 },
+const payments = [
+  { reference: "PAY-100", amountMinor: 5000, status: "settled" },
+  { reference: "PAY-101", amountMinor: 9000, status: "failed" },
+  { reference: "PAY-102", amountMinor: 1200, status: "settled" },
 ]
 
-for (const account of accounts) {
-  console.log(account.holder)
+for (const payment of payments) {
+  if (payment.status === "settled") {
+    console.log(payment.reference)
+  }
 }
 ```

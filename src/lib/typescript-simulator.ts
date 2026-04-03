@@ -1,4 +1,5 @@
 import type { SimulatorResult } from "@/types/learning"
+import ts from "typescript"
 
 export function simulateTypeScript(
   code: string,
@@ -48,22 +49,24 @@ export function simulateTypeScript(
 }
 
 function transpileTypeScript(code: string): string {
-  return code
+  const sanitized = code
+    // The challenge runner executes a single in-browser snippet, so module
+    // imports and decorators need to be removed before transpilation.
     .replace(/^import\s.+$/gm, "")
-    .replace(/^\s*@[\w$.]+(?:\([^)]*\))?\s*$/gm, "")
-    .replace(/\bexport\s+(?=(class|function|const|let|var))/g, "")
-    .replace(/\b(public|private|protected|readonly)\s+/g, "")
-    .replace(/interface\s+\w+\s*{[\s\S]*?}\s*/g, "")
-    .replace(/type\s+\w+\s*=\s*[^;]+;\s*/g, "")
-    .replace(/\s+as\s+[A-Za-z0-9_<>{}\[\]\s|,&]+/g, "")
-    .replace(
-      /(:\s*[A-Za-z0-9_<>{}\[\]\s|,&]+)(?=\s*[=;,)])/g,
-      "",
-    )
-    .replace(
-      /\)\s*:\s*[A-Za-z0-9_<>{}\[\]\s|,&]+\s*\{/g,
-      ") {",
-    )
+    .replace(/@\w+(?:\([^)]*\))?\s*/g, "")
+    .replace(/\bexport\s+(?=(class|function|const|let|var|enum))/g, "")
+
+  const result = ts.transpileModule(sanitized, {
+    compilerOptions: {
+      target: ts.ScriptTarget.ES2020,
+      module: ts.ModuleKind.None,
+      experimentalDecorators: false,
+      useDefineForClassFields: false,
+    },
+    reportDiagnostics: false,
+  })
+
+  return result.outputText
 }
 
 function formatValue(value: unknown): string {

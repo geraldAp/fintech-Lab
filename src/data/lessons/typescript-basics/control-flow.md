@@ -10,19 +10,21 @@ referenceLabel: "TypeScript docs: Narrowing and control flow"
 
 ## Banking Scenario
 
-A withdrawal should only go through when the account is active and the requested amount is within the available balance.
+A payout should only be queued when the merchant is active and the requested amount is within the available funds.
 
 ## Content
 
 Control flow statements determine which code runs. In backend services, this is where approval checks, fraud flags, and business rules start to take shape.
 
 ```ts
-if (balance >= amount) {
-  console.log("approved")
+if (availableBalance >= payoutAmount) {
+  console.log("queued")
 } else {
-  console.log("denied")
+  console.log("rejected")
 }
 ```
+
+Real backend decisions rarely depend on one check only. A payout may fail because the merchant is inactive, because available funds are too low, or because a limit rule was triggered. Control flow is how you make those branches explicit instead of burying them in unclear code.
 
 ## Why It Matters
 
@@ -39,33 +41,41 @@ Correct: B
 
 ## Challenge
 
-Print whether a withdrawal is approved.
+Return the right payout decision for the merchant state.
 
 ## Starter Code
 ```ts
-const balance = 500
-const amount = 320
+const availableBalance = 500
+const payoutAmount = 320
+const merchantActive = true
 
-// TODO: print approved or denied
+// TODO: print "queued"
+// Rules:
+// - if the merchant is inactive, print "merchant-inactive"
+// - else if funds are enough, print "queued"
+// - otherwise print "rejected"
 ```
 
 ## Expected Output
 ```text
-approved
+queued
 ```
 
 ## Hint
 
-Compare `balance` and `amount`.
+Check merchant status before checking the available funds.
 
 ## Solution
 ```ts
-const balance = 500
-const amount = 320
+const availableBalance = 500
+const payoutAmount = 320
+const merchantActive = true
 
-if (balance >= amount) {
-  console.log("approved")
+if (!merchantActive) {
+  console.log("merchant-inactive")
+} else if (availableBalance >= payoutAmount) {
+  console.log("queued")
 } else {
-  console.log("denied")
+  console.log("rejected")
 }
 ```

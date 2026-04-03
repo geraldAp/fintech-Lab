@@ -2,7 +2,7 @@
 id: "operators-and-expressions"
 moduleId: "typescript-basics"
 title: "Operators and Expressions"
-description: "Combine values to compute fees, balances, and simple backend decisions."
+description: "Combine values to compute fees, available funds, and simple backend decisions."
 order: 2
 referenceUrl: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
 referenceLabel: "TypeScript docs: Everyday types"
@@ -10,18 +10,22 @@ referenceLabel: "TypeScript docs: Everyday types"
 
 ## Banking Scenario
 
-You need to compute a transfer fee and then subtract it from the balance preview shown to a customer before the transfer is approved.
+You need to compute a transfer fee and then subtract it from the available funds preview shown to a customer before the transfer is approved.
 
 ## Content
 
-Operators let you combine values into useful expressions. In backend work, that usually means arithmetic for balances and fees, comparisons for thresholds, and boolean expressions for checks.
+Operators let you combine values into useful expressions. In backend work, that usually means arithmetic for amounts and fees, comparisons for thresholds, and boolean expressions for checks.
 
 ```ts
-const balance = 1200
+const availableFunds = 1200
 const fee = 25
-const remaining = balance - fee
+const remaining = availableFunds - fee
 const canProceed = remaining >= 0
 ```
+
+In payments and fintech code, tiny expression mistakes create real downstream problems. A missing fee, a wrong comparison, or a badly grouped condition can change approval behavior and customer-visible amounts.
+
+Good expressions need to be both correct and readable.
 
 ## Why It Matters
 
@@ -38,32 +42,34 @@ Correct: B
 
 ## Challenge
 
-Compute the final balance after a transfer and fee.
+Compute whether a transfer preview should be approved.
 
 ## Starter Code
 ```ts
-const balance = 1000
-const transfer = 240
-const fee = 10
+const balanceMinor = 100000
+const transferMinor = 24000
+const feeMinor = 1000
 
-// TODO: print final=<value>
+// TODO: print "remaining=75000 approved=true"
 ```
 
 ## Expected Output
 ```text
-final=750
+remaining=75000 approved=true
 ```
 
 ## Hint
 
-Subtract both the transfer and fee from the balance.
+Subtract the transfer and fee from the available funds, then compare the result with zero.
 
 ## Solution
 ```ts
-const balance = 1000
-const transfer = 240
-const fee = 10
-const finalBalance = balance - transfer - fee
+const balanceMinor = 100000
+const transferMinor = 24000
+const feeMinor = 1000
 
-console.log(`final=${finalBalance}`)
+const remaining = balanceMinor - transferMinor - feeMinor
+const approved = remaining >= 0
+
+console.log(`remaining=${remaining} approved=${approved}`)
 ```

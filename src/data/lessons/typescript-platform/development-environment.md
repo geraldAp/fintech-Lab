@@ -18,9 +18,25 @@ A typical TypeScript backend environment includes Node.js, a package manager, an
 
 Consistency matters more than novelty here. The safer setup is the one every engineer on the team can reproduce without guessing.
 
-```ts
-const tools = ["Node.js", "package manager", "TypeScript compiler", "editor"]
+At a minimum, a healthy local backend setup should let you do four things:
+
+1. install dependencies
+2. run the TypeScript compiler
+3. run a script or app entrypoint locally
+4. run the same checks your team expects in CI
+
+In practical terms, that usually means commands such as:
+
+```bash
+npm install
+npx tsc --noEmit
+npm run dev
+npm test
 ```
+
+The exact scripts vary by project, but the important part is that everybody on the team can use the same workflow. If one developer relies on editor magic while another relies on CI to discover broken types, the team loses time chasing avoidable setup differences.
+
+For a backend engineer, the most useful early verification is not "can I print a list?" It is "can I install, typecheck, and run the project the same way the rest of the team does?"
 
 ## Why It Matters
 
@@ -34,42 +50,3 @@ B) Reproducible development and build behavior
 C) No one needs TypeScript
 D) The server no longer needs Node.js
 Correct: B
-
-## Challenge
-
-Print the local setup checklist with step numbers.
-
-## Starter Code
-```ts
-const checklist = [
-  "install Node.js",
-  "install project dependencies",
-  "run the typechecker",
-]
-
-// TODO: print 1. step format
-```
-
-## Expected Output
-```text
-1. install Node.js
-2. install project dependencies
-3. run the typechecker
-```
-
-## Hint
-
-Use `entries()`.
-
-## Solution
-```ts
-const checklist = [
-  "install Node.js",
-  "install project dependencies",
-  "run the typechecker",
-]
-
-for (const [index, step] of checklist.entries()) {
-  console.log(`${index + 1}. ${step}`)
-}
-```

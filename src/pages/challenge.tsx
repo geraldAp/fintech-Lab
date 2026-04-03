@@ -1,8 +1,7 @@
 import { useParams, useNavigate, Navigate } from "react-router"
-import { MonacoPlayground } from "@/components/playground/monaco-playground"
+import { ChallengeViewer } from "@/components/challenge/challenge-viewer"
 import { useProgress } from "@/lib/progress"
 import { findLessonById, getNextLesson } from "@/lib/lessons"
-import { getSavedCode, saveCode } from "@/lib/storage"
 
 export function ChallengePage() {
   const { lessonId } = useParams()
@@ -11,10 +10,7 @@ export function ChallengePage() {
   const lesson = lessonId ? findLessonById(lessonId) : null
 
   if (!lesson) return <Navigate to="/" replace />
-
-  function handleCodeChange(code: string) {
-    saveCode(lesson!.id, code)
-  }
+  if (!lesson.challenge) return <Navigate to={`/lesson/${lesson.id}`} replace />
 
   function handleMarkComplete() {
     markComplete(lesson!.id)
@@ -27,14 +23,12 @@ export function ChallengePage() {
   }
 
   return (
-    <MonacoPlayground
+    <ChallengeViewer
       lessonTitle={lesson.title}
       challenge={lesson.challenge}
-      savedCode={getSavedCode(lesson.id)}
       isCompleted={completedLessons.includes(lesson.id)}
       referenceUrl={lesson.referenceUrl}
       referenceLabel={lesson.referenceLabel}
-      onCodeChange={handleCodeChange}
       onMarkComplete={handleMarkComplete}
       onBack={() => navigate(`/lesson/${lesson.id}`)}
     />

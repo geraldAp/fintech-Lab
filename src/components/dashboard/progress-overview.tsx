@@ -5,7 +5,7 @@ import {
   ChevronDown,
   CheckCircle2,
   Circle,
-  PlayCircle,
+  ArrowUpRight,
   ExternalLink,
   Cpu,
   Boxes,
@@ -156,21 +156,28 @@ export function ProgressOverview({
                             <Circle className="h-4 w-4 shrink-0 text-muted-foreground/40" />
                           )}
                           <div className="min-w-0 flex-1">
-                            <p
-                              className={cn(
-                                "text-sm",
-                                isCompleted
-                                  ? "text-muted-foreground"
-                                  : "text-foreground",
+                            <div className="flex items-center gap-2">
+                              <p
+                                className={cn(
+                                  "text-sm",
+                                  isCompleted
+                                    ? "text-muted-foreground"
+                                    : "text-foreground",
+                                )}
+                              >
+                                {lesson.title}
+                              </p>
+                              {lesson.challenge && (
+                                <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-primary">
+                                  Challenge
+                                </span>
                               )}
-                            >
-                              {lesson.title}
-                            </p>
+                            </div>
                             <p className="mt-0.5 truncate text-xs text-muted-foreground">
                               {lesson.description}
                             </p>
                           </div>
-                          <PlayCircle className="h-4 w-4 shrink-0 text-muted-foreground/40" />
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/40" />
                         </button>
 
                         <Button variant="ghost" size="sm" asChild>

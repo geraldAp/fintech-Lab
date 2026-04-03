@@ -10,17 +10,21 @@ referenceLabel: "TypeScript docs: Everyday types"
 
 ## Banking Scenario
 
-An account record includes an ID, holder name, current balance, and whether the account is frozen. These are simple values, but backend work starts by getting these basics right.
+A payment record includes a reference, amount, settlement status, and whether it has been refunded. These are simple values, but backend work starts by getting these basics right.
 
 ## Content
 
 TypeScript's everyday types describe the values you pass around constantly in backend code: `string`, `number`, `boolean`, arrays, and object shapes. These types form the base for DTOs, service inputs, and database-facing models.
 
 ```ts
-const accountId: string = "ACC-1001"
-const balance: number = 8500
-const frozen: boolean = false
+const paymentReference: string = "PAY-1001"
+const amountMinor: number = 8500
+const refunded: boolean = false
 ```
+
+The important habit here is not memorizing type names. It is choosing types that match the meaning of the value. A payment reference is not a number you add. An amount is not a string you concatenate. A refund flag is not free-form text.
+
+When basic values are typed clearly, later layers such as validation, service logic, and persistence become easier to reason about.
 
 ## Why It Matters
 
@@ -28,7 +32,7 @@ If the basic value types are unclear, everything built on top of them becomes ha
 
 ## Questions
 
-Q: Which type is best for an account holder name?
+Q: Which type is best for a payment reference like `PAY-1001`?
 A) boolean
 B) string
 C) never
@@ -37,35 +41,50 @@ Correct: B
 
 ## Challenge
 
-Print three core account fields.
+Build a typed payment snapshot line for logging.
 
 ## Starter Code
 ```ts
-const accountId = "ACC-77"
-const balance = 920
-const frozen = false
+type PaymentSnapshot = {
+  reference: string
+  amountMinor: number
+  refunded: boolean
+}
 
-// TODO: print each value on its own line
+const payment: PaymentSnapshot = {
+  reference: "PAY-77",
+  amountMinor: 9200,
+  refunded: false,
+}
+
+// TODO: print "PAY-77 | 92.00 | SETTLED"
 ```
 
 ## Expected Output
 ```text
-ACC-77
-920
-false
+PAY-77 | 92.00 | SETTLED
 ```
 
 ## Hint
 
-Use three `console.log` calls.
+Convert minor units to major units and map the boolean to a status label.
 
 ## Solution
 ```ts
-const accountId = "ACC-77"
-const balance = 920
-const frozen = false
+type PaymentSnapshot = {
+  reference: string
+  amountMinor: number
+  refunded: boolean
+}
 
-console.log(accountId)
-console.log(balance)
-console.log(frozen)
+const payment: PaymentSnapshot = {
+  reference: "PAY-77",
+  amountMinor: 9200,
+  refunded: false,
+}
+
+const amountMajor = (payment.amountMinor / 100).toFixed(2)
+const status = payment.refunded ? "REFUNDED" : "SETTLED"
+
+console.log(`${payment.reference} | ${amountMajor} | ${status}`)
 ```

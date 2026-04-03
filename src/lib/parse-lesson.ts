@@ -14,13 +14,22 @@ export function parseLesson(raw: string): Lesson {
   const { frontmatter, body } = parseFrontmatter(raw)
   const sections = parseSections(body)
 
-  const challenge: Challenge = {
-    instructions: sections["Challenge"] || "",
-    starterCode: extractCodeBlock(sections["Starter Code"] || ""),
-    expectedOutput: extractCodeBlock(sections["Expected Output"] || ""),
-    hint: sections["Hint"] || "",
-    solution: extractCodeBlock(sections["Solution"] || ""),
-  }
+  const hasChallenge =
+    Boolean(sections["Challenge"]) ||
+    Boolean(sections["Starter Code"]) ||
+    Boolean(sections["Expected Output"]) ||
+    Boolean(sections["Hint"]) ||
+    Boolean(sections["Solution"])
+
+  const challenge: Challenge | null = hasChallenge
+    ? {
+        instructions: sections["Challenge"] || "",
+        starterCode: extractCodeBlock(sections["Starter Code"] || ""),
+        expectedOutput: extractCodeBlock(sections["Expected Output"] || ""),
+        hint: sections["Hint"] || "",
+        solution: extractCodeBlock(sections["Solution"] || ""),
+      }
+    : null
 
   return {
     id: frontmatter.id,

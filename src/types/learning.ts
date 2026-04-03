@@ -14,7 +14,7 @@ export interface Lesson {
   content: string; // markdown content
   bankingScenario: string; // markdown
   whyItMatters: string; // markdown
-  challenge: Challenge;
+  challenge: Challenge | null;
   questions: Question[];
   order: number;
   referenceUrl?: string;

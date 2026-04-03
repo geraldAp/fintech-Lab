@@ -1,7 +1,14 @@
 import { useMemo, useEffect, useState } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { Landmark, Lightbulb, List, Code2, ExternalLink } from "lucide-react"
+import {
+  Landmark,
+  Lightbulb,
+  List,
+  Code2,
+  ExternalLink,
+  CheckCircle2,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { buildLessonChatGptUrl } from "@/lib/chatgpt"
@@ -46,7 +53,9 @@ function slugify(text: string): string {
 
 interface LessonViewerProps {
   lesson: Lesson
-  onStartChallenge: () => void
+  isCompleted: boolean
+  onMarkComplete: () => void
+  onStartChallenge?: () => void
 }
 
 function useActiveHeading(ids: string[]) {
@@ -90,7 +99,12 @@ function useActiveHeading(ids: string[]) {
   return activeId
 }
 
-export function LessonViewer({ lesson, onStartChallenge }: LessonViewerProps) {
+export function LessonViewer({
+  lesson,
+  isCompleted,
+  onMarkComplete,
+  onStartChallenge,
+}: LessonViewerProps) {
   const toc = useMemo(() => extractToc(lesson.content), [lesson.content])
   const tocIds = useMemo(() => toc.map((e) => e.id), [toc])
   const activeId = useActiveHeading(tocIds)
@@ -168,24 +182,38 @@ export function LessonViewer({ lesson, onStartChallenge }: LessonViewerProps) {
           <ReviewQuestions questions={lesson.questions} lessonId={lesson.id} />
         )}
 
-        {/* Start Challenge CTA */}
         <div className="rounded-lg bg-[#1e1e1e] p-4 sm:p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-base font-semibold text-white">
-                Ready to code?
+                {lesson.challenge ? "Practice this lesson" : "Keep moving"}
               </h3>
               <p className="mt-1 text-sm text-gray-400">
-                Put what you learned into practice with the challenge.
+                {lesson.challenge
+                  ? "Open the lesson exercise or continue when you are ready."
+                  : "Mark this lesson complete and continue to the next one."}
               </p>
             </div>
-            <Button
-              onClick={onStartChallenge}
-              className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              <Code2 className="h-4 w-4" />
-              Start Challenge
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              {lesson.challenge && onStartChallenge && (
+                <Button
+                  onClick={onStartChallenge}
+                  variant="outline"
+                  className="gap-2 border-white/10 bg-white/5 text-white hover:bg-white/10"
+                >
+                  <Code2 className="h-4 w-4" />
+                  Open Challenge
+                </Button>
+              )}
+              <Button
+                onClick={onMarkComplete}
+                disabled={isCompleted}
+                className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-white/10 disabled:text-white"
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                {isCompleted ? "Lesson Completed" : "Mark Lesson Complete"}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

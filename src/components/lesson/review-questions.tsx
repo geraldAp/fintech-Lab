@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { CheckCircle2, XCircle, HelpCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Question } from "@/types/learning"
@@ -8,9 +8,14 @@ interface ReviewQuestionsProps {
   lessonId: string
 }
 
-export function ReviewQuestions({ questions, lessonId: _lessonId }: ReviewQuestionsProps) {
+export function ReviewQuestions({ questions, lessonId }: ReviewQuestionsProps) {
   const [selected, setSelected] = useState<Map<number, number>>(new Map())
   const [checked, setChecked] = useState<Set<number>>(new Set())
+
+  useEffect(() => {
+    setSelected(new Map())
+    setChecked(new Set())
+  }, [lessonId, questions])
 
   function selectOption(questionIdx: number, optionIdx: number) {
     if (checked.has(questionIdx)) return

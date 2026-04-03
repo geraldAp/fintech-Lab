@@ -10,7 +10,7 @@ referenceLabel: "TypeScript docs: Classes"
 
 ## Banking Scenario
 
-You do not want random parts of the codebase changing an account balance directly. Deposits and withdrawals should go through clear methods with rules.
+You do not want random parts of the codebase changing a wallet balance directly. Credits and debits should go through clear methods with rules.
 
 ## Content
 
@@ -25,6 +25,8 @@ class Wallet {
   }
 }
 ```
+
+For backend systems, this matters because business rules should live where the state changes. If any part of the codebase can mutate a wallet balance freely, auditability and correctness start to erode quickly.
 
 ## Why It Matters
 
@@ -41,15 +43,21 @@ Correct: B
 
 ## Challenge
 
-Use class methods to update and print a private balance.
+Use class methods to enforce a debit rule and print the resulting balance.
 
 ## Starter Code
 ```ts
 class Wallet {
-  private balance = 0
+  private balance = 500
 
   deposit(amount: number) {
     this.balance += amount
+  }
+
+  debit(amount: number) {
+    if (amount <= this.balance) {
+      this.balance -= amount
+    }
   }
 
   getBalance() {
@@ -58,7 +66,7 @@ class Wallet {
 }
 
 const wallet = new Wallet()
-wallet.deposit(300)
+wallet.debit(200)
 
 // TODO: print the balance
 ```
@@ -75,10 +83,16 @@ Call `getBalance()`.
 ## Solution
 ```ts
 class Wallet {
-  private balance = 0
+  private balance = 500
 
   deposit(amount: number) {
     this.balance += amount
+  }
+
+  debit(amount: number) {
+    if (amount <= this.balance) {
+      this.balance -= amount
+    }
   }
 
   getBalance() {
@@ -87,7 +101,7 @@ class Wallet {
 }
 
 const wallet = new Wallet()
-wallet.deposit(300)
+wallet.debit(200)
 
 console.log(wallet.getBalance())
 ```

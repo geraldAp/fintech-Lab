@@ -18,12 +18,27 @@ Your backend team wants strict typechecking on every pull request. If one develo
 
 On backend teams, options like `strict` matter because they force clearer assumptions about nullable values, function parameters, and return shapes. Build tools then use that configuration to keep local and CI behavior aligned.
 
+Two settings that come up early on backend teams are:
+
+- `strict`: turns on a stricter family of type checks so loose assumptions are surfaced earlier
+- `noEmit`: tells TypeScript not to write JavaScript output files, which is useful when you want CI or a local check to typecheck only
+
+That second setting is especially common in workflows where another tool handles builds, while TypeScript is still responsible for type safety and editor feedback.
+
 ```ts
 const compilerOptions = {
   strict: true,
   noEmit: true,
 }
 ```
+
+The most realistic early task here is not printing config values. It is learning to read a project's `tsconfig.json` and understand what the team is enforcing. When a pull request fails because of a strict compiler rule, engineers need to know whether the issue comes from the code or from the project configuration.
+
+In practice, useful questions include:
+
+1. is this project checking types strictly?
+2. is TypeScript emitting JavaScript here, or only checking types?
+3. are local commands and CI using the same configuration?
 
 ## Why It Matters
 
@@ -37,39 +52,3 @@ B) It defines TypeScript project settings
 C) It replaces package.json
 D) It runs the HTTP server
 Correct: B
-
-## Challenge
-
-Print two important TypeScript compiler options and their values.
-
-## Starter Code
-```ts
-const options = {
-  strict: true,
-  noEmit: true,
-}
-
-// TODO: print key=value
-```
-
-## Expected Output
-```text
-strict=true
-noEmit=true
-```
-
-## Hint
-
-Use `Object.entries`.
-
-## Solution
-```ts
-const options = {
-  strict: true,
-  noEmit: true,
-}
-
-for (const [key, value] of Object.entries(options)) {
-  console.log(`${key}=${value}`)
-}
-```

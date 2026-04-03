@@ -22,6 +22,8 @@ interface Notifier {
 }
 ```
 
+That is useful in backend systems because the calling code can depend on the contract instead of the concrete implementation. The same service can work with email, SMS, audit logging, or a test double without being rewritten.
+
 ## Why It Matters
 
 Interfaces make it easier to swap implementations in tests and production without rewriting the calling code.
@@ -37,7 +39,7 @@ Correct: B
 
 ## Challenge
 
-Implement a notifier and print its result.
+Implement two notifiers behind the same contract and print both results.
 
 ## Starter Code
 ```ts
@@ -51,19 +53,26 @@ class AuditNotifier implements Notifier {
   }
 }
 
-const notifier = new AuditNotifier()
+class SmsNotifier implements Notifier {
+  send(message: string) {
+    return `sms:${message}`
+  }
+}
 
-// TODO: print send("transfer-approved")
+const notifiers: Notifier[] = [new AuditNotifier(), new SmsNotifier()]
+
+// TODO: print the result of each notifier for "transfer-approved"
 ```
 
 ## Expected Output
 ```text
 audit:transfer-approved
+sms:transfer-approved
 ```
 
 ## Hint
 
-Call the method and log the returned string.
+Loop through the array and call `send(...)` on each notifier.
 
 ## Solution
 ```ts
@@ -77,7 +86,15 @@ class AuditNotifier implements Notifier {
   }
 }
 
-const notifier = new AuditNotifier()
+class SmsNotifier implements Notifier {
+  send(message: string) {
+    return `sms:${message}`
+  }
+}
 
-console.log(notifier.send("transfer-approved"))
+const notifiers: Notifier[] = [new AuditNotifier(), new SmsNotifier()]
+
+for (const notifier of notifiers) {
+  console.log(notifier.send("transfer-approved"))
+}
 ```

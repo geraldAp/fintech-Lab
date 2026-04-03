@@ -22,6 +22,8 @@ for (const transaction of transactions) {
 }
 ```
 
+The useful skill here is not repeating output for its own sake. It is walking through a batch predictably and applying the same rule to each item, whether that means validation, enrichment, aggregation, or persistence.
+
 ## Why It Matters
 
 Batch processing is a normal part of backend systems. Loop fluency helps you express repeated work clearly.
@@ -37,31 +39,32 @@ Correct: A
 
 ## Challenge
 
-Print three transaction IDs.
+Compute the total amount in a settlement batch.
 
 ## Starter Code
 ```ts
-const transactionIds = ["TX-1", "TX-2", "TX-3"]
+const settlementBatch = [1200, 800, 500]
 
-// TODO: print each transaction ID
+// TODO: print "total=2500"
 ```
 
 ## Expected Output
 ```text
-TX-1
-TX-2
-TX-3
+total=2500
 ```
 
 ## Hint
 
-Use `for...of`.
+Use a running total and update it inside a `for...of` loop.
 
 ## Solution
 ```ts
-const transactionIds = ["TX-1", "TX-2", "TX-3"]
+const settlementBatch = [1200, 800, 500]
+let total = 0
 
-for (const transactionId of transactionIds) {
-  console.log(transactionId)
+for (const amount of settlementBatch) {
+  total += amount
 }
+
+console.log(`total=${total}`)
 ```

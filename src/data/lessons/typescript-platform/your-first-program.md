@@ -10,7 +10,7 @@ referenceLabel: "TypeScript docs: First program"
 
 ## Banking Scenario
 
-Your first task is not a full API. It is a tiny script that formats a customer balance report correctly. This is how most backend onboarding starts: small, controlled programs that prove the environment and syntax are working.
+Your first task is not a full API. It is a tiny script that formats a payment summary correctly. This is how most backend onboarding starts: small, controlled programs that prove the environment and syntax are working.
 
 ## Content
 
@@ -18,12 +18,21 @@ A first TypeScript program should do one simple thing well. In backend work, tha
 
 Starting small matters because it separates syntax issues from architectural ones. Before building controllers or services, you want confidence that the language itself feels natural.
 
+The most useful first program is usually not a toy math exercise. It is a tiny script that looks like the kind of transformation backend code performs all the time: reading typed values, formatting them, and producing output you can inspect.
+
 ```ts
 const customer = "Ama"
-const balance = 1250
+const amountMinor = 1250
 
-console.log(`${customer}: ${balance}`)
+console.log(`${customer}: ${amountMinor}`)
 ```
+
+That kind of script is useful because it gives you a short feedback loop. You can confirm:
+
+1. the file is being compiled correctly
+2. the runtime is working
+3. you understand basic values, strings, and output
+4. you can express a tiny business-shaped transformation cleanly
 
 ## Why It Matters
 
@@ -40,29 +49,49 @@ Correct: A
 
 ## Challenge
 
-Print a simple statement line for a customer name and balance.
+Print a simple payment summary line from a typed object.
 
 ## Starter Code
 ```ts
-const customer = "Kojo"
-const balance = 4800
+type PaymentSummary = {
+  customer: string
+  amountMinor: number
+  currency: string
+}
 
-// TODO: print "Kojo balance=4800"
+const payment: PaymentSummary = {
+  customer: "Kojo",
+  amountMinor: 4800,
+  currency: "GHS",
+}
+
+// TODO: print "Kojo paid GHS 48.00"
 ```
 
 ## Expected Output
 ```text
-Kojo balance=4800
+Kojo paid GHS 48.00
 ```
 
 ## Hint
 
-Use a template literal.
+Convert the minor units to major units before printing.
 
 ## Solution
 ```ts
-const customer = "Kojo"
-const balance = 4800
+type PaymentSummary = {
+  customer: string
+  amountMinor: number
+  currency: string
+}
 
-console.log(`${customer} balance=${balance}`)
+const payment: PaymentSummary = {
+  customer: "Kojo",
+  amountMinor: 4800,
+  currency: "GHS",
+}
+
+const amountMajor = (payment.amountMinor / 100).toFixed(2)
+
+console.log(`${payment.customer} paid ${payment.currency} ${amountMajor}`)
 ```
